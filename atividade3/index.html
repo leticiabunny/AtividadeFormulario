@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 3 - Estilizando o formulário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="topo">
+        <a class="logo" href="../index.html">&lt;form<span>/</span>&gt;</a>
+        <a class="item" href="../atividade1/index.html">Atividade 1</a>
+        <a class="item" href="../atividade2/index.html">Atividade 2</a>
+        <a class="item ativo" href="../atividade3/index.html">Atividade 3</a>
+        <a class="item" href="../atividade4/index.html">Atividade 4</a>
+        <a class="item" href="../atividade5/index.html">Atividade 5</a>
+    </nav>
+
+    <header class="cabeca">
+        <span class="etiqueta">Atividade 3 · Material 2 - 23</span>
+        <h1>Estilizando o formulário</h1>
+        <p>O mesmo formulário da Atividade 2, agora com CSS: fundo branco, sombra, bordas arredondadas, labels em negrito, campos com borda azul clara e botão azul com hover.</p>
+    </header>
+
+    <main class="area">
+        <div>
+            <form id="formulario">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo">
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com">
+
+                <label for="idade">Idade</label>
+                <input type="number" id="idade" name="idade" placeholder="Ex.: 20">
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui..."></textarea>
+
+                <button type="submit">Enviar</button>
+                <p id="enviado"></p>
+            </form>
+        </div>
+        <aside class="lado">
+            <h2>Requisitos</h2>
+            <ul class="requisitos">
+                <li>Formulário com fundo branco, sombra (<code>box-shadow</code>) e bordas arredondadas</li>
+                <li>Labels em negrito (<code>font-weight: bold</code>)</li>
+                <li>Inputs com borda azul clara (<code>lightblue</code>) e padding</li>
+                <li>Campo em foco → borda azul (<code>:focus</code>). Clique em um campo para ver.</li>
+                <li>Botão com fundo azul, borda arredondada e <code>:hover</code> (fica azul-escuro)</li>
+            </ul>
+        </aside>
+    </main>
+
+    <section class="codigos">
+        <details>
+            <summary>Ver o HTML do formulário</summary>
+            <pre>&lt;form id=&quot;formulario&quot;&gt;
+    &lt;label for=&quot;nome&quot;&gt;Nome&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nome&quot; name=&quot;nome&quot; placeholder=&quot;Digite seu nome completo&quot;&gt;
+
+    &lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;exemplo@email.com&quot;&gt;
+
+    &lt;label for=&quot;idade&quot;&gt;Idade&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;idade&quot; name=&quot;idade&quot; placeholder=&quot;Ex.: 20&quot;&gt;
+
+    &lt;label for=&quot;mensagem&quot;&gt;Mensagem&lt;/label&gt;
+    &lt;textarea id=&quot;mensagem&quot; name=&quot;mensagem&quot; placeholder=&quot;Escreva sua mensagem aqui...&quot;&gt;&lt;/textarea&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+    &lt;p id=&quot;enviado&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;</pre>
+        </details>
+        <details>
+            <summary>Ver o CSS (style.css)</summary>
+            <pre>/* Atividade 3 - Estilizando o formulário da Atividade 2 */
+
+/* 1- Formulário com fundo branco, sombra e bordas arredondadas */
+#formulario {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 2- Labels com negrito */
+#formulario label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+#formulario label:first-child {
+    margin-top: 0;
+}
+
+/* 3- Inputs com borda azul clara e padding */
+#formulario input,
+#formulario textarea {
+    width: 100%;
+    border: 2px solid lightblue;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#formulario textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* 4- Quando o input estiver em foco → borda azul */
+#formulario input:focus,
+#formulario textarea:focus {
+    border-color: blue;
+}
+
+/* 5- Botão com fundo azul, borda arredondada e hover */
+#formulario button {
+    margin-top: 22px;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#formulario button:hover {
+    background-color: darkblue;
+}
+
+#enviado {
+    margin: 14px 0 0;
+    color: green;
+    font-weight: bold;
+    text-align: center;
+}</pre>
+        </details>
+        <details>
+            <summary>Ver o JavaScript (script.js)</summary>
+            <pre>// Atividade 3 - só para a página não recarregar ao clicar em &quot;Enviar&quot;
+// (o foco desta atividade é o CSS do formulário)
+
+document.getElementById(&quot;formulario&quot;).addEventListener(&quot;submit&quot;, function (evento) {
+    evento.preventDefault();
+    document.getElementById(&quot;enviado&quot;).textContent = &quot;Mensagem enviada! ✅&quot;;
+});</pre>
+        </details>
+    </section>
+
+    <footer class="rodape">Leticia Antonio Santos · Formulários com HTML, CSS e JavaScript</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

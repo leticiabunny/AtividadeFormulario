@@ -1,0 +1,36 @@
+/* Atividade 2 - Formulário HTML
+   Aqui o foco é o HTML, então o formulário tem só o mínimo de CSS
+   para os campos ficarem um embaixo do outro.
+   (A estilização completa é a Atividade 3.) */
+
+#formulario {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 24px;
+    border-radius: 6px;
+}
+
+#formulario label {
+    display: block;
+    margin-top: 12px;
+}
+
+#formulario input,
+#formulario textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#formulario button {
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+#enviado {
+    margin-top: 14px;
+    color: green;
+    font-weight: bold;
+}

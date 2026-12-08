@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 2 - Formulário HTML</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="topo">
+        <a class="logo" href="../index.html">&lt;form<span>/</span>&gt;</a>
+        <a class="item" href="../atividade1/index.html">Atividade 1</a>
+        <a class="item ativo" href="../atividade2/index.html">Atividade 2</a>
+        <a class="item" href="../atividade3/index.html">Atividade 3</a>
+        <a class="item" href="../atividade4/index.html">Atividade 4</a>
+        <a class="item" href="../atividade5/index.html">Atividade 5</a>
+    </nav>
+
+    <header class="cabeca">
+        <span class="etiqueta">Atividade 2 · Material 2 - 15</span>
+        <h1>Formulário HTML</h1>
+        <p>Formulário com 4 campos (nome, e-mail, idade e mensagem), cada um com &lt;label&gt; e placeholder, e um botão de enviar. Aqui o foco é o HTML; a estilização vem na Atividade 3.</p>
+    </header>
+
+    <main class="area">
+        <div>
+            <form id="formulario">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo">
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com">
+
+                <label for="idade">Idade</label>
+                <input type="number" id="idade" name="idade" placeholder="Ex.: 20">
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui..."></textarea>
+
+                <button type="submit">Enviar</button>
+                <p id="enviado"></p>
+            </form>
+        </div>
+        <aside class="lado">
+            <h2>Requisitos</h2>
+            <ul class="requisitos">
+                <li>Campo de Nome: <code>type="text"</code></li>
+                <li>Campo de E-mail: <code>type="email"</code></li>
+                <li>Campo de Idade: <code>type="number"</code></li>
+                <li>Campo de Mensagem: <code>&lt;textarea&gt;</code></li>
+                <li>Placeholder em todos os campos (a dica cinza dentro do campo)</li>
+                <li><code>&lt;label&gt;</code> antes de cada campo</li>
+                <li>Botão de enviar</li>
+            </ul>
+        </aside>
+    </main>
+
+    <section class="codigos">
+        <details>
+            <summary>Ver o HTML do formulário</summary>
+            <pre>&lt;form id=&quot;formulario&quot;&gt;
+    &lt;label for=&quot;nome&quot;&gt;Nome&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nome&quot; name=&quot;nome&quot; placeholder=&quot;Digite seu nome completo&quot;&gt;
+
+    &lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;exemplo@email.com&quot;&gt;
+
+    &lt;label for=&quot;idade&quot;&gt;Idade&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;idade&quot; name=&quot;idade&quot; placeholder=&quot;Ex.: 20&quot;&gt;
+
+    &lt;label for=&quot;mensagem&quot;&gt;Mensagem&lt;/label&gt;
+    &lt;textarea id=&quot;mensagem&quot; name=&quot;mensagem&quot; placeholder=&quot;Escreva sua mensagem aqui...&quot;&gt;&lt;/textarea&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+    &lt;p id=&quot;enviado&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;</pre>
+        </details>
+        <details>
+            <summary>Ver o CSS (style.css)</summary>
+            <pre>/* Atividade 2 - Formulário HTML
+   Aqui o foco é o HTML, então o formulário tem só o mínimo de CSS
+   para os campos ficarem um embaixo do outro.
+   (A estilização completa é a Atividade 3.) */
+
+#formulario {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 24px;
+    border-radius: 6px;
+}
+
+#formulario label {
+    display: block;
+    margin-top: 12px;
+}
+
+#formulario input,
+#formulario textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#formulario button {
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+#enviado {
+    margin-top: 14px;
+    color: green;
+    font-weight: bold;
+}</pre>
+        </details>
+        <details>
+            <summary>Ver o JavaScript (script.js)</summary>
+            <pre>// Atividade 2 - só para a página não recarregar ao clicar em &quot;Enviar&quot;
+// (o foco desta atividade é o HTML do formulário)
+
+document.getElementById(&quot;formulario&quot;).addEventListener(&quot;submit&quot;, function (evento) {
+    evento.preventDefault();
+    document.getElementById(&quot;enviado&quot;).textContent = &quot;Formulário enviado! ✅&quot;;
+});</pre>
+        </details>
+    </section>
+
+    <footer class="rodape">Leticia Antonio Santos · Formulários com HTML, CSS e JavaScript</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

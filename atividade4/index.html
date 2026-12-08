@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 4 - Validação ao enviar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="topo">
+        <a class="logo" href="../index.html">&lt;form<span>/</span>&gt;</a>
+        <a class="item" href="../atividade1/index.html">Atividade 1</a>
+        <a class="item" href="../atividade2/index.html">Atividade 2</a>
+        <a class="item" href="../atividade3/index.html">Atividade 3</a>
+        <a class="item ativo" href="../atividade4/index.html">Atividade 4</a>
+        <a class="item" href="../atividade5/index.html">Atividade 5</a>
+    </nav>
+
+    <header class="cabeca">
+        <span class="etiqueta">Atividade 4 · Material 2 - 31</span>
+        <h1>Validação ao enviar</h1>
+        <p>O formulário só é aceito se o nome tiver no mínimo 3 letras e o e-mail tiver @. A validação acontece ao clicar em Enviar, com as classes .erro e .ok.</p>
+    </header>
+
+    <main class="area">
+        <div>
+            <form id="formulario" novalidate>
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Mínimo 3 letras">
+                <span class="aviso" id="avisoNome"></span>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="precisa ter @">
+                <span class="aviso" id="avisoEmail"></span>
+
+                <button type="submit">Enviar</button>
+                <div id="sucesso"></div>
+            </form>
+        </div>
+        <aside class="lado">
+            <h2>Requisitos · teste assim</h2>
+            <ul class="requisitos">
+                <li>Nome com no mínimo 3 letras (teste com "Lu")</li>
+                <li>E-mail precisa ter @ (teste com "leticiagmail.com")</li>
+                <li>CSS com as classes <code>.erro</code> (vermelho) e <code>.ok</code> (verde)</li>
+                <li>JS valida ao clicar em "Enviar", com <code>preventDefault()</code> no submit</li>
+                <li>Mensagem de sucesso quando tudo estiver certo</li>
+            </ul>
+        </aside>
+    </main>
+
+    <section class="codigos">
+        <details>
+            <summary>Ver o HTML do formulário</summary>
+            <pre>&lt;form id=&quot;formulario&quot; novalidate&gt;
+    &lt;label for=&quot;nome&quot;&gt;Nome&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nome&quot; placeholder=&quot;Mínimo 3 letras&quot;&gt;
+    &lt;span class=&quot;aviso&quot; id=&quot;avisoNome&quot;&gt;&lt;/span&gt;
+
+    &lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; placeholder=&quot;precisa ter @&quot;&gt;
+    &lt;span class=&quot;aviso&quot; id=&quot;avisoEmail&quot;&gt;&lt;/span&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+    &lt;div id=&quot;sucesso&quot;&gt;&lt;/div&gt;
+&lt;/form&gt;</pre>
+        </details>
+        <details>
+            <summary>Ver o CSS (style.css)</summary>
+            <pre>/* Atividade 4 - Validação ao enviar */
+
+#formulario {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+#formulario label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+#formulario label:first-child {
+    margin-top: 0;
+}
+
+#formulario input {
+    width: 100%;
+    border: 2px solid lightblue;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+}
+
+#formulario input:focus {
+    border-color: blue;
+}
+
+.aviso {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px;
+    min-height: 20px;
+}
+
+/* 3- Classes .erro e .ok */
+.erro {
+    border-color: red !important;
+    background-color: #fff1f2;
+}
+
+.ok {
+    border-color: green !important;
+    background-color: #f0fdf4;
+}
+
+.aviso.erro {
+    color: red;
+    background-color: transparent;
+}
+
+.aviso.ok {
+    color: green;
+    background-color: transparent;
+}
+
+#formulario button {
+    margin-top: 18px;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#formulario button:hover {
+    background-color: darkblue;
+}
+
+/* 5- Mensagem de sucesso */
+#sucesso {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    background-color: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+    text-align: center;
+}</pre>
+        </details>
+        <details>
+            <summary>Ver o JavaScript (script.js)</summary>
+            <pre>// Atividade 4 - Validação ao clicar em &quot;Enviar&quot;
+
+const formulario = document.getElementById(&quot;formulario&quot;);
+const campoNome = document.getElementById(&quot;nome&quot;);
+const campoEmail = document.getElementById(&quot;email&quot;);
+const avisoNome = document.getElementById(&quot;avisoNome&quot;);
+const avisoEmail = document.getElementById(&quot;avisoEmail&quot;);
+const sucesso = document.getElementById(&quot;sucesso&quot;);
+
+// Marca o campo como certo ou errado usando as classes .ok e .erro
+function marcar(campo, aviso, valido, mensagem) {
+    campo.classList.remove(&quot;erro&quot;, &quot;ok&quot;);
+    aviso.classList.remove(&quot;erro&quot;, &quot;ok&quot;);
+
+    if (valido) {
+        campo.classList.add(&quot;ok&quot;);
+        aviso.classList.add(&quot;ok&quot;);
+    } else {
+        campo.classList.add(&quot;erro&quot;);
+        aviso.classList.add(&quot;erro&quot;);
+    }
+    aviso.textContent = mensagem;
+}
+
+// 4- Validar ao clicar em &quot;Enviar&quot;
+formulario.addEventListener(&quot;submit&quot;, function (evento) {
+    // Dica: preventDefault() impede a página de recarregar
+    evento.preventDefault();
+
+    const nome = campoNome.value.trim();
+    const email = campoEmail.value.trim();
+
+    // 1- Nome: mínimo 3 letras
+    const nomeValido = nome.length &gt;= 3;
+    if (nomeValido) {
+        marcar(campoNome, avisoNome, true, &quot;✔ Nome válido&quot;);
+    } else {
+        marcar(campoNome, avisoNome, false, &quot;✖ O nome precisa ter no mínimo 3 letras&quot;);
+    }
+
+    // 2- Email: precisa ter @
+    const emailValido = email.includes(&quot;@&quot;);
+    if (emailValido) {
+        marcar(campoEmail, avisoEmail, true, &quot;✔ E-mail válido&quot;);
+    } else {
+        marcar(campoEmail, avisoEmail, false, &quot;✖ O e-mail precisa ter @&quot;);
+    }
+
+    // 5- Mensagem de sucesso (só se os dois estiverem certos)
+    if (nomeValido &amp;&amp; emailValido) {
+        sucesso.textContent = &quot;🎉 Cadastro enviado com sucesso, &quot; + nome + &quot;!&quot;;
+        sucesso.style.display = &quot;block&quot;;
+    } else {
+        sucesso.style.display = &quot;none&quot;;
+    }
+});</pre>
+        </details>
+    </section>
+
+    <footer class="rodape">Leticia Antonio Santos · Formulários com HTML, CSS e JavaScript</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

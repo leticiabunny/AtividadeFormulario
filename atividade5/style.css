@@ -1,0 +1,81 @@
+/* Atividade 5 - Validação em tempo real */
+
+#formulario {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+#formulario label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+#formulario label:first-child {
+    margin-top: 0;
+}
+
+#formulario input {
+    width: 100%;
+    border: 2px solid lightblue;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.aviso {
+    display: block;
+    font-size: 14px;
+    margin-top: 6px;
+    min-height: 20px;
+}
+
+/* Campo com erro → borda vermelha */
+.erro {
+    border-color: red !important;
+    background-color: #fff1f2;
+}
+
+/* 4- Campo válido → borda verde */
+.ok {
+    border-color: green !important;
+    background-color: #f0fdf4;
+}
+
+.aviso.erro {
+    color: red;
+    background-color: transparent;
+}
+
+.aviso.ok {
+    color: green;
+    background-color: transparent;
+}
+
+/* Barrinha que mostra quantos campos estão certos */
+.progresso {
+    margin-top: 22px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+}
+
+#barra {
+    height: 100%;
+    width: 0%;
+    background-color: green;
+    transition: width 0.3s;
+}
+
+#status {
+    margin: 10px 0 0;
+    font-weight: bold;
+    text-align: center;
+}

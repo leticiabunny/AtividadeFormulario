@@ -1,0 +1,72 @@
+/* Atividade 3 - Estilizando o formulário da Atividade 2 */
+
+/* 1- Formulário com fundo branco, sombra e bordas arredondadas */
+#formulario {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 2- Labels com negrito */
+#formulario label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+#formulario label:first-child {
+    margin-top: 0;
+}
+
+/* 3- Inputs com borda azul clara e padding */
+#formulario input,
+#formulario textarea {
+    width: 100%;
+    border: 2px solid lightblue;
+    padding: 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#formulario textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* 4- Quando o input estiver em foco → borda azul */
+#formulario input:focus,
+#formulario textarea:focus {
+    border-color: blue;
+}
+
+/* 5- Botão com fundo azul, borda arredondada e hover */
+#formulario button {
+    margin-top: 22px;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#formulario button:hover {
+    background-color: darkblue;
+}
+
+#enviado {
+    margin: 14px 0 0;
+    color: green;
+    font-weight: bold;
+    text-align: center;
+}

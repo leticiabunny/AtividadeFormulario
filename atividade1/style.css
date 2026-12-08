@@ -1,0 +1,71 @@
+/* Atividade 1 - Revisão (respostas) */
+
+.respostas {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.resposta {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 18px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 16px;
+}
+
+.letra {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background-color: #fb7185;
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.resposta h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.resposta p {
+    margin: 0;
+    line-height: 1.7;
+    color: #334155;
+}
+
+/* As 3 camadas: HTML, CSS e JS */
+.camadas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.camada {
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.camada b {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.c-html { background-color: #fed7aa; color: #7c2d12; }
+.c-css  { background-color: #bfdbfe; color: #1e3a8a; }
+.c-js   { background-color: #fef08a; color: #713f12; }
+
+@media (max-width: 600px) {
+    .resposta {
+        grid-template-columns: 1fr;
+    }
+}
